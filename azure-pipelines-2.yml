@@ -2,7 +2,14 @@
 # Build a Node.js project that uses Angular.
 # Add steps that analyze code, save build artifacts, deploy, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
-
+resources:
+  pipelines:  
+    - pipeline: HackDemoInfra           # Internal alias used within this YAML
+      source: HackDemoInfra             # Exact name of your infra pipeline in Azure DevOps
+      trigger:
+        branches:
+          include:
+            - main                      # Triggers only when infra succeeds on 'main'        
 trigger:
 - main
 
